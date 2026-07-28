@@ -6,6 +6,7 @@ import Weapons.ShotGun;
 import entities.enemies.Boss;
 import entities.enemies.ExplodeEnemy;
 import entities.enemies.RangedEnemy;
+import entities.managers.AbilityManager;
 import entities.managers.EntityRegistry;
 import entities.managers.AttackRegistry;
 import entities.managers.CollisionManager;
@@ -39,12 +40,13 @@ public class MapLoader {
     private CollisionManager collisionManager;
     private TileManager tileManager;
     private GamePanel gamePanel;
+    private AbilityManager abilityManager;
 
     /**
      * Erstellt einen neuen MapLoader mit allen benötigten Referenzen zum Laden und Erzeugen einer Map.
      * Speichert Tile-Größe, Registries, Manager, Eingaben und GamePanel für die spätere Map-Erstellung.
      */
-    public MapLoader(int tileSize, EntityRegistry registry, KeyboardInputs keyboardInputs, AttackRegistry attackRegistry, CollisionManager collisionManager, TileManager tileManager, GamePanel gamePanel) {
+    public MapLoader(int tileSize, EntityRegistry registry, KeyboardInputs keyboardInputs, AttackRegistry attackRegistry, CollisionManager collisionManager, TileManager tileManager, GamePanel gamePanel, AbilityManager abilityManager) {
         this.tileSize = tileSize;
         this.registry = registry;
         this.keyboardInputs = keyboardInputs;
@@ -52,6 +54,7 @@ public class MapLoader {
         this.collisionManager = collisionManager;
         this.tileManager = tileManager;
         this.gamePanel=gamePanel;
+        this.abilityManager = abilityManager;
     }
 
     /**

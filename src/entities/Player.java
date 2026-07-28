@@ -2,6 +2,7 @@ package entities;
 
 import Weapons.*;
 import entities.components.MovementComponent;
+import entities.managers.AbilityManager;
 import entities.managers.AttackRegistry;
 import main.GamePanel;
 import skilltree.SkillTree;
@@ -25,6 +26,9 @@ import java.util.Objects;
  * Erbt von PlayerTypeEntity und erweitert diese um spielerspezifische Logik.
  */
 public class Player extends PlayerTypeEntity {
+
+    /** AbilityManager für die Verwaltung der Fähigkeiten. */
+    public AbilityManager abilityManager;
 
     /** Tastatureingaben des Spielers. */
     protected final KeyboardInputs inputs;
@@ -68,6 +72,7 @@ public class Player extends PlayerTypeEntity {
                   TileManager tileManager, GamePanel gamePanel) {
         super(x, y, width, height, 20, 60, registry, attackRegistry, tileManager, gamePanel);
         this.inputs = Objects.requireNonNull(keyboardInputs, "keyboardInputs must not be null");
+        abilityManager = new AbilityManager(this);
         movement = new MovementComponent(keyboardInputs, tileManager);
         mass = 3;
         currentHealth = 100;
@@ -155,6 +160,7 @@ public class Player extends PlayerTypeEntity {
         setDirection(getDirection());
     }
 
+    public AbilityManager getAbilityManger() { return abilityManager; }
     /**
      * Aktualisiert den Spieler jeden Tick.
      * Verarbeitet SkillTree-Eingaben, Bewegung, Tod, Animationen,
@@ -191,7 +197,11 @@ public class Player extends PlayerTypeEntity {
         // Bewegung und Logik nur wenn SkillTree geschlossen und kein DeathScreen
         if (skillTree == null || !skillTree.isActive) {
             if (!gamePanel.getDeathScreen()) {
+                if(abilityManager != null) {
+                    abilityManager.update();
+                }
                 super.update();
+
                 if (currentHealth <= 0) {
                     registry.unregister(this);
                     return;
@@ -229,19 +239,19 @@ public class Player extends PlayerTypeEntity {
 
             // Fähigkeiten 1-4 benutzen
             if (inputs.getHeldKeys().contains(KeyEvent.VK_1)) {
-                abilityManger.use(1);
+                abilityManager.use(1);
             }
             if (inputs.getHeldKeys().contains(KeyEvent.VK_2)) {
-                abilityManger.use(2);
+                abilityManager.use(2);
             }
             if (inputs.getHeldKeys().contains(KeyEvent.VK_3)) {
-                abilityManger.use(3);
+                abilityManager.use(3);
             }
             if (inputs.getHeldKeys().contains(KeyEvent.VK_4)) {
-                abilityManger.use(4);
+                abilityManager.use(4);
             }
             if (inputs.getHeldKeys().contains(KeyEvent.VK_5)) {
-                abilityManger.use(5);
+                abilityManager.use(5);
             }
             if (inputs.getHeldKeys().contains(KeyEvent.VK_L)) {
                 if (!press) {

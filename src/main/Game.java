@@ -3,10 +3,7 @@ package main;
 import entities.Entity;
 import entities.Player;
 import entities.enemies.Enemy;
-import entities.managers.CollisionManager;
-import entities.managers.EntityManager;
-import entities.managers.AttackManager;
-import entities.managers.ProgressManager;
+import entities.managers.*;
 import inputs.KeyboardInputs;
 import tools.Camera;
 import tools.MapLoader;
@@ -37,6 +34,7 @@ public class Game implements Runnable {
     private final TextBoxManager textBoxManager;   // verwaltet Textboxen
     private final Camera camera;               // Kamera folgt dem Spieler
     private Player player;                     // Referenz auf den Spieler
+    private AbilityManager abilityManager;
     public static int WIDTH;                  // Breite der aktuellen Map
     public static int HEIGHT;                 // Höhe der aktuellen Map
     public static int screenWidth;             // Bildschirmbreite
@@ -57,15 +55,17 @@ public class Game implements Runnable {
         collisions = new CollisionManager(entities);
         entities.setCollsisons(collisions);
 
+
         // AttackManager und Spieler erstellen
         attackManager = new AttackManager(collisions, entities, tileManager);
         player = new Player(tileManager.getTileSize() * 2 + 5, tileManager.getTileSize() * 2 + 5,
                 80, 80, entities, keyboardInputs, attackManager, tileManager, gamePanel);
         gamePanel.assignPlayer(player);
 
+        abilityManager = player.getAbilityManger();
         // Map laden und Fortschrittsmanager initialisieren
         mapLoader = new MapLoader(tileManager.getTileSize(), entities, keyboardInputs,
-                attackManager, collisions, tileManager, gamePanel);
+                attackManager, collisions, tileManager, gamePanel, abilityManager);
         mapLoader.buildMap();
         progressManager = new ProgressManager(player, mapLoader, collisions);
 

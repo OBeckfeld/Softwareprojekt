@@ -3,6 +3,7 @@ package entities.managers;
 import entities.Entity;
 import entities.Player;
 import entities.Waypoint;
+import skilltree.Ability;
 import tools.MapLoader;
 import skilltree.SkillTree;
 
@@ -73,7 +74,7 @@ public class ProgressManager {
             // Werte aus der datei werden in die entsprechenden Klassen eingespeist
             mapLoader.setMapIndex(mapIndex);
             mapLoader.buildMap();
-            player.unlockWeapon(currentSavingIndex+1);
+            player.unlockWeapon(mapIndex);
             player.setWeapon(weaponClass);
             player.setSkillpoints(skillPoints);
             for (String abilityName : unlockedAbilities) {
@@ -81,7 +82,11 @@ public class ProgressManager {
                 if (abilityName == null || abilityName.isBlank()) {
                     continue;
                 }
-                skillTree.unlock(skillTree.getAbilityReference(abilityName), true);
+                Ability ability = skillTree.getAbilityReference(abilityName);
+                player.abilityManager.unlock(ability, true);
+                if (ability.isActiveAbility()) {
+                    player.abilityManager.equip(ability);
+                }
             }
         }
         catch (Exception e) {

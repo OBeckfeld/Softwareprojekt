@@ -1,7 +1,7 @@
 package skilltree;
 
 import entities.DamageCloud;
-import entities.PlayerTypeEntity;
+import entities.Player;
 import entities.components.MovementComponent;
 import main.GamePanel;
 import tools.TileManager;
@@ -10,7 +10,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 
 public class Earthquake extends Ability {
-    public Earthquake(PlayerTypeEntity owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
+    public Earthquake(Player owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
         super(owner, x, y, icon, gamePanel, skillTree);
         cost = 25;
         cooldown = 4000; //in Millisekunden

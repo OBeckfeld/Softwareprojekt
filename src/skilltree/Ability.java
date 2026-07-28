@@ -1,5 +1,6 @@
 package skilltree;
 
+import entities.Player;
 import entities.PlayerTypeEntity;
 import main.GamePanel;
 import tools.TextBox;
@@ -18,7 +19,7 @@ public abstract class Ability implements MouseListener, MouseMotionListener {
     protected int cost;
     protected double cooldown;
     protected double lastUsed;
-    protected PlayerTypeEntity owner;
+    protected Player owner;
     protected double duration;
     protected boolean isRunning;
     protected boolean active = true;
@@ -36,7 +37,7 @@ public abstract class Ability implements MouseListener, MouseMotionListener {
      * Erstellt eine neue Ability mit Besitzer, Position, Icon, GamePanel und SkillTree.
      * Initialisiert außerdem Icon-Position, Standardwerte, Label und Mausinteraktion.
      */
-    public Ability(PlayerTypeEntity owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
+    public Ability(Player owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
         this.gamePanel = gamePanel;
         this.skillTree = skillTree;
         this.x = x;
@@ -212,7 +213,7 @@ public abstract class Ability implements MouseListener, MouseMotionListener {
 
         if(accessible){
             if(owner.getSkillPoints() >= cost) {
-                owner.getAbilityManger().unlock(this);
+                    owner.getAbilityManger().unlock(this, false);
                 if (active) {
                     owner.getAbilityManger().equip(this);
                 }

@@ -17,7 +17,7 @@ public class TextBoxManager {
     private int imageHeight = 19;
 
     public TextBoxManager() {
-        characters = new BufferedImage[48];
+        characters = new BufferedImage[49];
         textBoxes = new CopyOnWriteArrayList<>();
         textBoxesMenu = new CopyOnWriteArrayList<>();
         loadCharacters();
@@ -413,8 +413,11 @@ public class TextBoxManager {
                 return 46;
             case ' ':
                 return 47;
+            case '-':
+                return 48;
             default:
-                throw new IllegalArgumentException("Character " + character + " isn't available");
+                System.err.println("Character '" + character + "' isn't available, using space instead.");
+                return 47; // fallback to space
         }
     }
 }

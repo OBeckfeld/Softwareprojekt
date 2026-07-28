@@ -2,7 +2,7 @@ package entities;
 
 import Weapons.StarterSword;
 import Weapons.Weapon;
-import entities.managers.AbilityManager;
+
 import entities.managers.AttackRegistry;
 import entities.managers.EntityRegistry;
 import main.GamePanel;
@@ -54,8 +54,7 @@ public abstract class PlayerTypeEntity extends Entity {
     /** Schadensmultiplikator der Entity. */
     protected int damageModifier = 1;
 
-    /** AbilityManager für die Verwaltung der Fähigkeiten. */
-    protected AbilityManager abilityManger;
+
 
     /** Referenz auf das GamePanel für UI-Interaktionen. */
     protected GamePanel gamePanel;
@@ -113,7 +112,6 @@ public abstract class PlayerTypeEntity extends Entity {
                             int hitCooldown, EntityRegistry registry, AttackRegistry attackRegistry,
                             TileManager tileManager, GamePanel gamePanel) {
         super(x, y, width, height, registry, attackRegistry, tileManager);
-        abilityManger = new AbilityManager(this);
         viewRange = 500;
         mass = 2;
         damageModifier = 1;
@@ -146,7 +144,6 @@ public abstract class PlayerTypeEntity extends Entity {
                             int hitBoxWidth, int hitBoxHeight) {
         super(x, y, width, height, registry, tileManager, hitBoxWidth, hitBoxHeight);
         initialized = true;
-        abilityManger = new AbilityManager(this);
         viewRange = 500;
         mass = 2;
         damageModifier = 1;
@@ -171,12 +168,8 @@ public abstract class PlayerTypeEntity extends Entity {
         currentHealth = Math.min(currentHealth + amount, 100);
     }
 
-    /**
-     * Gibt den AbilityManager der Entity zurück.
-     *
-     * @return AbilityManager
-     */
-    public AbilityManager getAbilityManger() { return abilityManger; }
+
+
 
     /**
      * Gibt an ob die Entity noch lebt.
@@ -442,7 +435,7 @@ public abstract class PlayerTypeEntity extends Entity {
         if (!initialized) {
             return;
         }
-        if (skillTree == null || !skillTree.getActive()) {
+
             speed = defaultSpeed + speedBoost;
             if (currentHealth <= 0) {
                 // Spieler bekommt Death Screen, andere Entities werden unregistriert
@@ -458,7 +451,7 @@ public abstract class PlayerTypeEntity extends Entity {
                     attacking--;
                 }
 
-                abilityManger.update();
+
 
                 // Kollisionen mit anderen PlayerTypeEntities verarbeiten
                 ArrayList<Entity> inView = getInView();
@@ -474,7 +467,7 @@ public abstract class PlayerTypeEntity extends Entity {
                     }
                 }
             }
-        }
+
     }
 
     /**

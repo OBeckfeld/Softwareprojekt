@@ -1,13 +1,13 @@
 package skilltree;
 
-import entities.PlayerTypeEntity;
+import entities.Player;
 import entities.components.MovementComponent;
 import main.GamePanel;
 
 import java.awt.image.BufferedImage;
 
 public class Lifesteal extends Ability {
-    public Lifesteal(PlayerTypeEntity owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
+    public Lifesteal(Player owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
         super(owner, x, y, icon, gamePanel, skillTree);
         cost = 25;
         cooldown = 4000; //in Millisekunden

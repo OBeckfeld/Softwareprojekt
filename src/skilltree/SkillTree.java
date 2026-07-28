@@ -1,5 +1,6 @@
 package skilltree;
 
+import entities.Player;
 import entities.PlayerTypeEntity;
 import main.GamePanel;
 import tools.SpriteSheet;
@@ -39,14 +40,14 @@ public class SkillTree {
     private final int r4 = 500;
     private final int r5 = 650;
     private GamePanel gamePanel;
-    private PlayerTypeEntity owner;
+    private Player owner;
 
     /**
      * Erstellt einen neuen SkillTree für den angegebenen Besitzer.
      * Lädt die Ability-Icons, erstellt alle Ability-Objekte, setzt Start-Abilities zugänglich
      * und fügt alle Abilities dem GamePanel hinzu.
      */
-    public SkillTree(PlayerTypeEntity owner, GamePanel gamePanel) {
+    public SkillTree(Player owner, GamePanel gamePanel) {
         loadIcons();
         this.gamePanel = gamePanel;
         this.owner = owner;

@@ -1,13 +1,13 @@
 package skilltree;
 
-import entities.PlayerTypeEntity;
+import entities.Player;
 import entities.components.MovementComponent;
 import main.GamePanel;
 
 import java.awt.image.BufferedImage;
 
 public class DMGNegation extends Ability {
-    public DMGNegation(PlayerTypeEntity owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
+    public DMGNegation(Player owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
         super(owner, x, y, icon, gamePanel, skillTree);
         cost = 4;
         cooldown = 1500; //in Millisekunden

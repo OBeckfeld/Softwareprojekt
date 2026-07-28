@@ -97,7 +97,6 @@ public class Enemy extends PlayerTypeEntity {
         currentHealth = 100;
         player = null;
         damage = 20;
-        skillTree = new SkillTree(this, gamePanel);
 
         initAnimations();
         this.maxHealth = 100;
@@ -190,13 +189,13 @@ public class Enemy extends PlayerTypeEntity {
     public void update() {
         if (player != null && player.getSkillTree() != null && player.getSkillTree().isActive) return;
 
-        if (skillTree == null || !skillTree.isActive) {
-            super.update();
-            if (currentHealth <= 0) {
-                registry.unregister(this);
-                return;
-            }
+
+        super.update();
+        if (currentHealth <= 0) {
+            registry.unregister(this);
+            return;
         }
+
 
         if ((double) currentHealth / maxHealth < FLEE_HEALTH) {
             fleeMode = true;

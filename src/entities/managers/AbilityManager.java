@@ -1,5 +1,6 @@
 package entities.managers;
 
+import entities.Player;
 import entities.PlayerTypeEntity;
 import skilltree.Ability;
 
@@ -10,17 +11,23 @@ public class AbilityManager {
     private PlayerTypeEntity entity;
     private ArrayList<Ability> abilities;
     private Ability [] equipedAbiltities;
-    public AbilityManager(PlayerTypeEntity entity){
+    public AbilityManager(Player entity){
         this.entity = entity;
         abilities = new ArrayList<>();
         equipedAbiltities = new Ability [5];//man kann 5 Abilties equipen
     }
-    public boolean unlock (Ability ability){
+    public boolean unlock (Ability ability, boolean loading){
         if (abilities.contains(ability)) {
             return false;
         }
         abilities.add(ability);
-        entity.getSkillTree().unlock(ability, false);
+        if(loading){
+            entity.getSkillTree().unlock(ability, true);
+        }
+        else{
+            entity.getSkillTree().unlock(ability, false);
+        }
+
         return true;//feedback
     }
     public void equip(Ability ability) {
