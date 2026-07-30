@@ -8,6 +8,7 @@ public class TextBox {
     private int timeAlive = 0;
     private int borderThickness = 2;
     private int padding = 10;
+    private  int level;
 
     // Für text verfügbare Zeichen:
     // 1. Alphabet:      A-Z;
@@ -24,6 +25,7 @@ public class TextBox {
         this.boxHeight = height;
         this.timeToLive = timeToLive;
         this.paused = true;
+        level = 0;
         textHeightMax = boxHeight - 2 * (borderThickness + padding);
         textWidthMax = boxWidth - 2 * (borderThickness + padding);
         textBoxManager.addTextBox(this);
@@ -38,6 +40,21 @@ public class TextBox {
         this.alive = alive;
         this.timeToLive = null;
         this.paused = true;
+        level = 0;
+        textHeightMax = boxHeight - 2 * (borderThickness + padding);
+        textWidthMax = boxWidth - 2 * (borderThickness + padding);
+        textBoxManager.addTextBox(this);
+    }
+
+    public TextBox(String text, int x, int y, int width, int height, TextBoxManager textBoxManager, int level) {
+        this.text = text.toLowerCase();
+        this.x = x;
+        this.y = y;
+        this.boxWidth = width;
+        this.boxHeight = height;
+        this.level = level;
+        this.timeToLive = null;
+        this.paused = true;
         textHeightMax = boxHeight - 2 * (borderThickness + padding);
         textWidthMax = boxWidth - 2 * (borderThickness + padding);
         textBoxManager.addTextBox(this);
@@ -50,6 +67,8 @@ public class TextBox {
     public Boolean getAlive() {
         return alive;
     }
+
+    public int getLevel(){ return level;}
 
     public void setAlive(boolean alive) {
         this.alive = alive;

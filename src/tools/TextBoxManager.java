@@ -51,8 +51,13 @@ public class TextBoxManager {
         ArrayList<TextBox> removeList = new ArrayList<>();
         // Alle regulären Boxen werden durchgegangen
         for (TextBox box : textBoxes) {
+
+            // Falls eine Box nur in einem bestimmten Level zu sehen ist, wird sie der remove list hinzugefügt
+            if(global.GlobalVariables.level > box.getLevel() && box.getLevel() != 0 ){
+                removeList.add(box);
+            }
             // Falls Boxen ein Zeitlimit haben, wird die zeit, die sie bereits existieren geupdated
-            if (box.getTimeToLive() != null) {
+            else if (box.getTimeToLive() != null) {
                 box.increaseTimeAlive();
                 // Falls eine Box abgelaufen ist, wird sie der removeList hinzugefügt
                 if(box.getTimeAlive() >= box.getTimeToLive()) {
@@ -60,8 +65,10 @@ public class TextBoxManager {
                 }
             }
             // Falls eine Box ohne zeitlimit als abgelaufen markiert wurde, wird sie der removeList hinzugefügt
-            else if (!box.getAlive()) {
-                removeList.add(box);
+            else if (box.getAlive() != null) {
+                if(!box.getAlive()) {
+                    removeList.add(box);
+                }
             }
         }
         // Alle Boxen aus Menüs werden durchgegangen

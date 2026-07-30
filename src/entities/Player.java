@@ -237,7 +237,7 @@ public class Player extends PlayerTypeEntity {
             }
 
 
-            // Fähigkeiten 1-4 benutzen
+            // Fähigkeiten 1-5 benutzen
             if (inputs.getHeldKeys().contains(KeyEvent.VK_1)) {
                 abilityManager.use(1);
             }

@@ -77,7 +77,7 @@ public class Game implements Runnable {
                 "Graue Objekte sind Türen, welche sich durch besiegen aller Gegner aktivieren. Interaktion mit Türen ist durch Berührung möglich." +
                 "Neue Waffen werden beim Betreten bestimmter Räume freigeschaltet." +
                 "Nachdem der letzte Raum erreicht ist, wird auf Wiederholung geschaltet und man kann den letzten Raum so oft wie man es schafft durchspielen.",
-                0, 400, 700, 500, 5200, textBoxManager);
+                0, 400, 700, 500, textBoxManager,1);
 
         // Map-Größe berechnen
         WIDTH = tileManager.getTileMap()[0].length * tileManager.getTileSize();

@@ -18,6 +18,7 @@ import entities.Door;
 import entities.Waypoint;
 import entities.Attack;
 import main.GamePanel;
+import global.GlobalVariables;
 
 import java.util.ArrayList;
 import java.nio.file.Files;
@@ -243,6 +244,7 @@ public class MapLoader {
         ArrayList<Entity> previousEntities = new ArrayList<>(registry.getEntities());
         //Mapdaten werden eingeholt
         fetchMapData();
+        global.GlobalVariables.level = mapIndex;
         for (Entity entity : previousEntities) {
             if (entity instanceof Player) {
                 player = (Player) entity;
