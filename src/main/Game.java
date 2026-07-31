@@ -70,14 +70,31 @@ public class Game implements Runnable {
         progressManager = new ProgressManager(player, mapLoader, collisions);
 
         // Anleitungs-Textbox beim Start anzeigen
-        new TextBox("Anleitung:(e)Steuerung:(e)Bewegung: WASD (e) Angriff: J (e) "+
-                "Skilltree: P (e) Skills: 1 bis 5, in freigeschalteter (e) Reihenfolge. (e) Waffe wechseln: L, K (e)" +
-                "Generelles: Skillpoints und Kosten werden im Skilltree angezeigt.(e)" +
-                "Rote Objekte sind Waypoints, an welchen der Fortschritt gespeichert werden kann. Bei Benutzung werden sie blau.(e)" +
-                "Graue Objekte sind Türen, welche sich durch besiegen aller Gegner aktivieren. Interaktion mit Türen ist durch Berührung möglich." +
-                "Neue Waffen werden beim Betreten bestimmter Räume freigeschaltet." +
-                "Nachdem der letzte Raum erreicht ist, wird auf Wiederholung geschaltet und man kann den letzten Raum so oft wie man es schafft durchspielen.",
-                0, 400, 700, 500, textBoxManager,1);
+
+        //"Anleitung:(e)Steuerung:(e)Bewegung: WASD (e) Angriff: J (e) "+
+        //                "Skilltree: P (e) Skills: 1 bis 5, in freigeschalteter (e) Reihenfolge. (e) Waffe wechseln: L, K (e)" +
+        //                "Generelles: Skillpoints und Kosten werden im Skilltree angezeigt.(e)" +
+        //                "Rote Objekte sind Waypoints, an welchen der Fortschritt gespeichert werden kann. Bei Benutzung werden sie blau.(e)" +
+        //                "Graue Objekte sind Türen, welche sich durch besiegen aller Gegner aktivieren. Interaktion mit Türen ist durch Berührung möglich." +
+        //                "Neue Waffen werden beim Betreten bestimmter Räume freigeschaltet." +
+        //                "Nachdem der letzte Raum erreicht ist, wird auf Wiederholung geschaltet und man kann den letzten Raum so oft wie man es schafft durchspielen."
+        new TextBox("Bewegung: (e) W A S D",
+                200, 50, 180, 75, textBoxManager,1);
+        new TextBox("Angriff: (e) J",
+                1350, 50, 180, 75, textBoxManager,1);
+        new TextBox("Nahkampfgegner: (e) Weiche aus und greif an",
+                1700, 50, 330, 75, textBoxManager,1);
+        new TextBox("Fernkampfgegner: (e) Drenge ihn in eine Ecke",
+                2300, 50, 350, 75, textBoxManager,1);
+        new TextBox("Laufende Bombe: (e) Töte sie schnell",
+                2800, 50, 320, 75, textBoxManager,1);
+        new TextBox("Skilltree öffnen: (e) P.  Maus zum Fähigkeiten wählen",
+                2700, 950, 390, 75, textBoxManager,1);
+        new TextBox("Respawn point: (e) Berühre das Viereck zum Speichern vom Spielstand",
+                3150, 950, 460, 75, textBoxManager,1);
+        new TextBox("Waffe wechseln: (e) K oder L",
+                200, 1200, 250, 75, textBoxManager,2);
+
 
         // Map-Größe berechnen
         WIDTH = tileManager.getTileMap()[0].length * tileManager.getTileSize();

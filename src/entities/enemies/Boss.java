@@ -143,13 +143,13 @@ public class Boss extends Enemy {
 
         if (player != null && player.getSkillTree() != null && player.getSkillTree().isActive) return;
 
-        if (skillTree != null && !skillTree.isActive) {
-            super.update();
-            if (currentHealth <= 0) {
-                registry.unregister(this);
-                return;
-            }
+
+        super.update();
+        if (currentHealth <= 0) {
+            registry.unregister(this);
+            return;
         }
+
 
         if (currentHealth < maxHealth/3 && phase == 1) {
             phase = 2;

@@ -177,9 +177,9 @@ public class Player extends PlayerTypeEntity {
         }
 
         // SkillTree öffnen oder schließen mit P
-        if (inputs.getHeldKeys().contains(KeyEvent.VK_P)) {
+        if (inputs.getHeldKeys().contains(KeyEvent.VK_P) || inputs.getHeldKeys().contains(KeyEvent.VK_ESCAPE)) {
             if (skillTree != null) {
-                if (!skillTree.isActive) {
+                if (!skillTree.isActive && inputs.getHeldKeys().contains(KeyEvent.VK_P)) {
                     skillTree.open();
                     skillTree.update();
                 } else {
@@ -237,21 +237,21 @@ public class Player extends PlayerTypeEntity {
             }
 
 
-            // Fähigkeiten 1-5 benutzen
-            if (inputs.getHeldKeys().contains(KeyEvent.VK_1)) {
+            // Fähigkeiten benutzen
+            if (inputs.getHeldKeys().contains(KeyEvent.VK_SPACE)) {
+                abilityManager.use(0);
+            }
+            if (inputs.getHeldKeys().contains(KeyEvent.VK_R)) {
                 abilityManager.use(1);
             }
-            if (inputs.getHeldKeys().contains(KeyEvent.VK_2)) {
+            if (inputs.getHeldKeys().contains(KeyEvent.VK_SHIFT)) {
                 abilityManager.use(2);
             }
-            if (inputs.getHeldKeys().contains(KeyEvent.VK_3)) {
+            if (inputs.getHeldKeys().contains(KeyEvent.VK_X)) {
                 abilityManager.use(3);
             }
-            if (inputs.getHeldKeys().contains(KeyEvent.VK_4)) {
+            if (inputs.getHeldKeys().contains(KeyEvent.VK_C)) {
                 abilityManager.use(4);
-            }
-            if (inputs.getHeldKeys().contains(KeyEvent.VK_5)) {
-                abilityManager.use(5);
             }
             if (inputs.getHeldKeys().contains(KeyEvent.VK_L)) {
                 if (!press) {

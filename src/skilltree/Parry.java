@@ -21,7 +21,7 @@ public class Parry extends Ability {
 
     }
     @Override
-    public String getDescription(){ return "Blockiert die Attacke des Gegners";}
+    public String getDescription(){ return "Shift drücken: (e) Blockiert die Attacke des Gegners";}
     @Override
     public void unlock(){
         unlocked = true;

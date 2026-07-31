@@ -2,7 +2,7 @@ package entities.managers;
 
 import entities.Player;
 import entities.PlayerTypeEntity;
-import skilltree.Ability;
+import skilltree.*;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -27,16 +27,26 @@ public class AbilityManager {
         else{
             entity.getSkillTree().unlock(ability, false);
         }
+        if(ability.isActiveAbility()){
+            equip(ability);
+        }
 
         return true;//feedback
     }
     public void equip(Ability ability) {
         int slot = 0;
-        for (int i = 0; i < equipedAbiltities.length; i++) {//für array
-            if (equipedAbiltities[i] == null) {
-                slot = i;
-                break;
-            }
+        if(ability instanceof Dash){
+            slot = 0;
+        }
+        else if(ability instanceof Heal){
+            slot = 1;
+        }
+        else if(ability instanceof Parry){
+            slot = 2;
+        } else if (ability instanceof PoisonCloud) {
+            slot = 3;
+        } else if (ability instanceof Earthquake) {
+            slot = 4;
         }
         if (Arrays.asList(equipedAbiltities).contains(ability)) {
             return;//die Ability ist schon in einem anderen slot equiped
@@ -55,7 +65,7 @@ public class AbilityManager {
         }
     }
     public void use(int slot){
-        slot --; //für array
+        //slot --; //für array
         if (equipedAbiltities [slot] == null){return;}
         equipedAbiltities [slot].use();
     }

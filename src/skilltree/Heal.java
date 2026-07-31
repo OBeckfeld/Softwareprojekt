@@ -15,7 +15,7 @@ public class Heal extends Ability {
 
     }
     @Override
-    public String getDescription(){ return "Heile 15 Lebenspunkte";}
+    public String getDescription(){ return "R Drücken: (e) Heile 15 Lebenspunkte";}
     @Override
     public void unlock(){
         unlocked = true;
