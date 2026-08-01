@@ -10,7 +10,7 @@ public class Heal extends Ability {
     public Heal(Player owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
         super(owner, x, y, icon, gamePanel, skillTree);
         cost = 12;
-        cooldown = 8000; //in Millisekunden
+        cooldown = 1000; //in GameTicks
         duration = 1; //in Millisekunden
 
     }

@@ -4,6 +4,7 @@ import Weapons.*;
 import entities.components.MovementComponent;
 import entities.managers.AbilityManager;
 import entities.managers.AttackRegistry;
+import global.GlobalVariables;
 import main.GamePanel;
 import skilltree.SkillTree;
 import tools.Animation;
@@ -84,7 +85,7 @@ public class Player extends PlayerTypeEntity {
         shotGun = new ShotGun(this, attackRegistry, tileManager);
         weapons.add(starterSword);
         weapon = weapons.get(0); //aktuelle Waffe
-        skillPoints = 0;
+        skillPoints = 100;
         defaultSpeed = 3;
         skillTree = new SkillTree(this, gamePanel);
         sheet = new SpriteSheet("src/data/sprites/playerCrawler2.png", 64, 64);
@@ -196,6 +197,7 @@ public class Player extends PlayerTypeEntity {
 
         // Bewegung und Logik nur wenn SkillTree geschlossen und kein DeathScreen
         if (skillTree == null || !skillTree.isActive) {
+            global.GlobalVariables.gameTickTimer ++;
             if (!gamePanel.getDeathScreen()) {
                 if(abilityManager != null) {
                     abilityManager.update();
@@ -239,19 +241,19 @@ public class Player extends PlayerTypeEntity {
 
             // Fähigkeiten benutzen
             if (inputs.getHeldKeys().contains(KeyEvent.VK_SPACE)) {
-                abilityManager.use(0);
+                abilityManager.use(0); //dash
             }
             if (inputs.getHeldKeys().contains(KeyEvent.VK_R)) {
-                abilityManager.use(1);
+                abilityManager.use(1); //heal
             }
             if (inputs.getHeldKeys().contains(KeyEvent.VK_SHIFT)) {
-                abilityManager.use(2);
+                abilityManager.use(2); //parry
             }
-            if (inputs.getHeldKeys().contains(KeyEvent.VK_X)) {
-                abilityManager.use(3);
+            if (inputs.getHeldKeys().contains(KeyEvent.VK_U)) {
+                abilityManager.use(3); //poison cloud
             }
-            if (inputs.getHeldKeys().contains(KeyEvent.VK_C)) {
-                abilityManager.use(4);
+            if (inputs.getHeldKeys().contains(KeyEvent.VK_I)) {
+                abilityManager.use(4); //earth quake
             }
             if (inputs.getHeldKeys().contains(KeyEvent.VK_L)) {
                 if (!press) {

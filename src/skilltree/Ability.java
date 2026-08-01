@@ -2,6 +2,7 @@ package skilltree;
 
 import entities.Player;
 import entities.PlayerTypeEntity;
+import global.GlobalVariables;
 import main.GamePanel;
 import tools.TextBox;
 
@@ -48,7 +49,7 @@ public abstract class Ability implements MouseListener, MouseMotionListener {
         unlocked = false; //freigeschaltet
         cost = 0; //wird in den unter klassen überschrieben
         cooldown = 0; //in Millisekunden
-        lastUsed = System.currentTimeMillis();
+        lastUsed = 1;
         this.owner = owner;
         label = new JLabel(); //damit es angeklickt werden kann
         label.setBounds(iconX, iconY,iconSize,iconSize );
@@ -88,13 +89,13 @@ public abstract class Ability implements MouseListener, MouseMotionListener {
      * Prüft dabei Cooldown, laufenden Zustand und ob die Ability aktiv nutzbar ist.
      */
     public boolean use() {
-        if (System.currentTimeMillis() - lastUsed < cooldown || isRunning || !active){//wenn sie auf einem cooldown ist, wenn sie schon läuft, wenn sie eine passive ability ist
+        if (GlobalVariables.gameTickTimer - lastUsed < cooldown || isRunning || !active){//wenn sie auf einem cooldown ist, wenn sie schon läuft, wenn sie eine passive ability ist
             return false; //ability kann nicht benutzt werden
 
         }
 
         isRunning = true;
-        lastUsed = System.currentTimeMillis();
+        lastUsed = GlobalVariables.gameTickTimer;
         return true;//ability kann benutzt werden
     }
 
@@ -128,7 +129,7 @@ public abstract class Ability implements MouseListener, MouseMotionListener {
      * Ruft während der Laufzeit den Effekt auf und beendet die Ability nach Ablauf der Dauer.
      */
     public void update(){
-        if (System.currentTimeMillis() - lastUsed < duration){
+        if (GlobalVariables.gameTickTimer - lastUsed < duration){
             effect();
         }
         else if (isRunning){//tick nachdem sie ihre duration überschritten hat

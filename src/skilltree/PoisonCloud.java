@@ -13,12 +13,12 @@ public class PoisonCloud extends Ability {
     public PoisonCloud(Player owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
         super(owner, x, y, icon, gamePanel, skillTree);
         cost = 25; //wird in den unter klassen überschrieben
-        cooldown = 4000; //in Millisekunden
+        cooldown = 500; //in Millisekunden
         duration = 1; //in Millisekunden
 
     }
     @Override
-    public String getDescription(){ return "X Drücken: (e) Erschafft eine Wolke, welche Gegner vergiftet";}
+    public String getDescription(){ return "U Drücken: (e) Erschafft eine Wolke, welche Gegner vergiftet";}
     @Override
     public void unlock(){
         unlocked = true;

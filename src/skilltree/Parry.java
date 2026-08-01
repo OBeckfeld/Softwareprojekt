@@ -16,8 +16,8 @@ public class Parry extends Ability {
     public Parry(Player owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
         super(owner, x, y, icon, gamePanel, skillTree);
         cost = 25;
-        cooldown = 2500; //in Millisekunden
-        duration = 400; //in Millisekunden
+        cooldown = 60; //in Millisekunden
+        duration = 30; //in Millisekunden
 
     }
     @Override

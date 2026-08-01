@@ -13,12 +13,12 @@ public class Earthquake extends Ability {
     public Earthquake(Player owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
         super(owner, x, y, icon, gamePanel, skillTree);
         cost = 25;
-        cooldown = 4000; //in Millisekunden
-        duration = 1; //in Millisekunden
+        cooldown = 400; //in Game ticks
+        duration = 1; //in Game ticks
 
     }
     @Override
-    public String getDescription(){ return "C Drücken: (e) Große AOE Attacke (Flächenschaden)";}
+    public String getDescription(){ return "I Drücken: (e) Große AOE Attacke (Flächenschaden)";}
     @Override
     public void unlock(){
         unlocked = true;

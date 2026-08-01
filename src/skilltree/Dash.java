@@ -10,8 +10,8 @@ public class Dash extends Ability {
     public Dash(Player owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
         super(owner, x, y, icon, gamePanel, skillTree);
         cost = 4;
-        cooldown = 1500; //in Millisekunden
-        duration = 100; //in Millisekunden
+        cooldown = 90; //in Game Ticks
+        duration = 20; //in Millisekunden
     }
     @Override
     public String getDescription(){ return "Leertaste drücken: (e) Schnelle Bewegung nach vorne";}
