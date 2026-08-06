@@ -15,14 +15,14 @@ public class TileManager {
     //tileSize muss doppeltes von der echten TileSize sein
     //muss aufpassen, dass tileSize / 2 * currentMap.getWidth größer als die Width der Kamera ist. Gleiches gilt für die Höhe
     private int tileSize = 120;
-    private int size = 512;
+    private int size = 16;
 
     /**
      * Erstellt einen neuen TileManager.
      * Initialisiert das Tile-Array und lädt anschließend die Tile-Bilder aus dem Spritesheet.
      */
     public TileManager() {
-        tiles = new Tile[10];
+        tiles = new Tile[13];
         loadTiles();
     }
 
@@ -61,7 +61,7 @@ public class TileManager {
 
             for (int i = 0; i < tiles.length - 1; i++) {
                 tiles[i] = new Tile();
-                tiles[i].image = ss.getFrame(size * i * 2, 0, size, size);
+                tiles[i].image = ss.getFrame(size * i, 0, size, size);
             }
         } catch (IOException e) {
             e.printStackTrace();

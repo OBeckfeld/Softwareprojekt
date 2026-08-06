@@ -15,7 +15,7 @@ public class DamageCloud extends Entity {
     private int frequency;
     private boolean armorPierce;
     public DamageCloud(double x, double y, int height, int width, EntityRegistry registry, TileManager tileManager, int timeToLive, int frequency, int damage, PlayerTypeEntity owner, Color color, boolean armorPierce) {
-        super(x,y,height,width,registry, tileManager);
+        super(x,y,width,height,registry, tileManager);
         this.timeToLive = timeToLive;
         this.timeAlive = 0;
         this.damage = damage;

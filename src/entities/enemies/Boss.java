@@ -158,7 +158,7 @@ public class Boss extends Enemy {
         }
         if (healing) {
             if (waiting > healTime) {
-                gainLife(200);
+                gainLife(400);
                 healing = false;
                 waiting = 0;
             } else {
@@ -324,7 +324,7 @@ public class Boss extends Enemy {
                 Vector shootVector = new Vector(x, y, player.getCenter()[0], player.getCenter()[1]);
                 shootVector.setLength(10);
                 new EnemyProjectile(x, y, size, size, registry, attackRegistry,
-                        this, 7, shootVector, 120, damage+3, tileManager);
+                        this, 8, shootVector, 200, damage+4, tileManager);
             }
 
         }

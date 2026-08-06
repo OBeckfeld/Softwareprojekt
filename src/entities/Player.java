@@ -85,7 +85,7 @@ public class Player extends PlayerTypeEntity {
         shotGun = new ShotGun(this, attackRegistry, tileManager);
         weapons.add(starterSword);
         weapon = weapons.get(0); //aktuelle Waffe
-        skillPoints = 100;
+        skillPoints = 0;
         defaultSpeed = 3;
         skillTree = new SkillTree(this, gamePanel);
         sheet = new SpriteSheet("src/data/sprites/playerCrawler2.png", 64, 64);

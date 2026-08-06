@@ -13,7 +13,7 @@ public class Earthquake extends Ability {
     public Earthquake(Player owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
         super(owner, x, y, icon, gamePanel, skillTree);
         cost = 25;
-        cooldown = 400; //in Game ticks
+        cooldown = 1000; //in Game ticks
         duration = 1; //in Game ticks
 
     }

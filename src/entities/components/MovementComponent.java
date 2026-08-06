@@ -23,6 +23,8 @@ public class MovementComponent {
     /** TileManager für den Zugriff auf die Tilemap und Kollisionsprüfungen. */
     private TileManager tileManager;
 
+    private double waterSpeed = 1.1;
+
     /**
      * Erstellt eine MovementComponent ohne Tastatureingaben.
      * Geeignet für Entities die sich automatisch bewegen (z.B. Gegner).
@@ -80,7 +82,7 @@ public class MovementComponent {
 
     /**
      * Bewegt eine beliebige Entity um den angegebenen Versatz.
-     * Prüft Kollisionen mit Wänden in X- und Y-Richtung getrennt.
+     * Prüft Kollisionen mit Wänden und Wasser in X- und Y-Richtung getrennt.
      * Aktualisiert Position und Hurtbox der Entity.
      *
      * @param entity Die zu bewegende Entity
@@ -103,6 +105,8 @@ public class MovementComponent {
             int tileRowBottom = (int) ((entity.getY() + playerHeight - 1) / tileSize);
             if (isWall(tileRowTop, tileCol) || isWall(tileRowBottom, tileCol)) {
                 newX = tileCol * tileSize - playerWidth;
+            } else if (isWater(tileRowTop, tileCol) || isWater(tileRowBottom, tileCol)) {
+                newX = newX -waterSpeed;
             }
             // X-Kollision links prüfen
         } else if (dx < 0) {
@@ -112,6 +116,8 @@ public class MovementComponent {
             int tileRowBottom = (int) ((entity.getY() + playerHeight - 1) / tileSize);
             if (isWall(tileRowTop, tileCol) || isWall(tileRowBottom, tileCol)) {
                 newX = (tileCol + 1) * tileSize;
+            } else if (isWater(tileRowTop, tileCol) || isWater(tileRowBottom, tileCol)) {
+                newX = newX +waterSpeed;
             }
         }
 
@@ -125,6 +131,8 @@ public class MovementComponent {
             int tileColRight = (int) ((newX + playerWidth - 1) / tileSize);
             if (isWall(tileRow, tileColLeft) || isWall(tileRow, tileColRight)) {
                 newY = tileRow * tileSize - playerHeight;
+            } else if (isWater(tileRow, tileColLeft) || isWater(tileRow, tileColRight)) {
+                newY = newY -waterSpeed;
             }
             // Y-Kollision oben prüfen
         } else if (dy < 0) {
@@ -134,6 +142,8 @@ public class MovementComponent {
             int tileColRight = (int) ((newX + playerWidth - 1) / tileSize);
             if (isWall(tileRow, tileColLeft) || isWall(tileRow, tileColRight)) {
                 newY = (tileRow + 1) * tileSize;
+            } else if (isWater(tileRow, tileColLeft) || isWater(tileRow, tileColRight)) {
+                newY = newY +waterSpeed;
             }
         }
 
@@ -190,6 +200,55 @@ public class MovementComponent {
     }
 
     /**
+     * Prüft ob eine Entity bei einem bestimmten Versatz mit Wasser kollidieren würde,
+     * ohne die Position tatsächlich zu verändern.
+     *
+     * @param entity Die zu prüfende Entity
+     * @param dx     Versatz in X-Richtung
+     * @param dy     Versatz in Y-Richtung
+     * @return true wenn eine Kollision auftreten würde, sonst false
+     */
+
+    public boolean collidesWithWater(Entity entity, double dx, double dy) {
+
+        int tileSize = tileManager.getTileSize();
+        int playerWidth = entity.getWidth();
+        int playerHeight = entity.getHeight();
+        double newX = entity.getX() + dx;
+        double newY = entity.getY() + dy;
+
+        if (dx > 0) {
+            double right = newX + playerWidth - 1;
+            int tileCol = (int) (right / tileSize);
+            int tileRowTop = (int) (entity.getY() / tileSize);
+            int tileRowBottom = (int) ((entity.getY() + playerHeight - 1) / tileSize);
+            if (isWater(tileRowTop, tileCol) || isWater(tileRowBottom, tileCol)) return true;
+        } else if (dx < 0) {
+            double left = newX;
+            int tileCol = (int) (left / tileSize);
+            int tileRowTop = (int) (entity.getY() / tileSize);
+            int tileRowBottom = (int) ((entity.getY() + playerHeight - 1) / tileSize);
+            if (isWater(tileRowTop, tileCol) || isWater(tileRowBottom, tileCol)) return true;
+        }
+
+        if (dy > 0) {
+            double bottom = newY + playerHeight - 1;
+            int tileRow = (int) (bottom / tileSize);
+            int tileColLeft = (int) (newX / tileSize);
+            int tileColRight = (int) ((newX + playerWidth - 1) / tileSize);
+            if (isWater(tileRow, tileColLeft) || isWater(tileRow, tileColRight)) return true;
+        } else if (dy < 0) {
+            double top = newY;
+            int tileRow = (int) (top / tileSize);
+            int tileColLeft = (int) (newX / tileSize);
+            int tileColRight = (int) ((newX + playerWidth - 1) / tileSize);
+            if (isWater(tileRow, tileColLeft) || isWater(tileRow, tileColRight)) return true;
+        }
+
+        return false;
+    }
+
+    /**
      * Bewegt eine Entity anhand eines Vektors.
      *
      * @param entity Entity die bewegt werden soll
@@ -213,8 +272,17 @@ public class MovementComponent {
         if (row < 0 || row >= map.length || col < 0 || col >= map[0].length) {
             return true;
         }
-        return map[row][col] != 8;
+        return map[row][col] < 8;
     }
+
+    private boolean isWater(int row, int col) {
+        int[][] map = tileManager.getTileMap();
+        if (row < 0 || row >= map.length || col < 0 || col >= map[0].length) {
+            return false;
+        }
+        return map[row][col] > 8 && map[row][col] <=13;
+    }
+
     public Vector getDirectionVector(PlayerTypeEntity entity){
         return new Vector(entity.getX(), entity.getY(), entity.getX() + entity.getOffsetCoords(entity.getDirection())[0], entity.getY() + entity.getOffsetCoords(entity.getDirection())[1]);
     }

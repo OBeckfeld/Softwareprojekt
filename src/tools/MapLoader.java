@@ -28,7 +28,7 @@ public class MapLoader {
     //Legt die aktuelle Map fest, welche geladen werden soll
     private int mapIndex = 1;
     //Anzahl an vorhandenen Datensätzen für die Maps
-    private int indexLimit = 9;
+    private int indexLimit = 10;
     //Arrays, welche die Informationen über die Map enthalten
     private int[][] entityMap;
     private int[][] tileMap;
@@ -185,7 +185,7 @@ public class MapLoader {
                 new Enemy(x, y , 63, 63, 100, 20, 15, 120, 60, 20, 2000, registry, attackRegistry, tileManager, gamePanel);
                 break;
             case 14:
-                new Enemy(x, y , 64, 64, 100, 5, 80, 120, 60, 20, 3000, registry, attackRegistry, tileManager, gamePanel);
+                new Enemy(x, y , 80, 64, 100, 5, 80, 120, 60, 20, 3000, registry, attackRegistry, tileManager, gamePanel);
                 break;
             case 15:
                 new Enemy(x, y , 50, 50, 75, 10, 10, 100, 70, 15, 3000, registry, attackRegistry, tileManager, gamePanel);
@@ -220,8 +220,14 @@ public class MapLoader {
             case 30:
                 new ExplodeEnemy(x, y , 60, 60, registry, attackRegistry, tileManager, gamePanel);
                 break;
+            case 31:
+                new ExplodeEnemy(x, y , 30, 30, 30, 80, 50, 12, 5, 4, 600, registry, attackRegistry, tileManager, gamePanel);
+                break;
+            case 32:
+                new ExplodeEnemy(x, y , 80, 80, 50, 160, 95, 20, 15, 2, 1000500, registry, attackRegistry, tileManager, gamePanel);
+                break;
             case 40:
-                Boss firstBoss = new Boss(x, y , 100, 100, 500, 15, 75, 800, 5000, registry, attackRegistry, tileManager, gamePanel);
+                Boss firstBoss = new Boss(x, y , 100, 100, 500, 15, 75, 1800, 5000, registry, attackRegistry, tileManager, gamePanel);
                 firstBoss.setWeapon1(new ShotGun(firstBoss, attackRegistry, tileManager));
                 firstBoss.setWeapon2(new IronSword(firstBoss, attackRegistry, tileManager));
                 break;

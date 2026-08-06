@@ -13,7 +13,7 @@ public class PoisonCloud extends Ability {
     public PoisonCloud(Player owner, int x, int y, BufferedImage icon, GamePanel gamePanel, SkillTree skillTree){
         super(owner, x, y, icon, gamePanel, skillTree);
         cost = 25; //wird in den unter klassen überschrieben
-        cooldown = 500; //in Millisekunden
+        cooldown = 1500; //in Millisekunden
         duration = 1; //in Millisekunden
 
     }
