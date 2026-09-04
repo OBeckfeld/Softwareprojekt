@@ -249,10 +249,10 @@ public class Player extends PlayerTypeEntity {
             if (inputs.getHeldKeys().contains(KeyEvent.VK_SHIFT)) {
                 abilityManager.use(2); //parry
             }
-            if (inputs.getHeldKeys().contains(KeyEvent.VK_U)) {
+            if (inputs.getHeldKeys().contains(KeyEvent.VK_I)) {
                 abilityManager.use(3); //poison cloud
             }
-            if (inputs.getHeldKeys().contains(KeyEvent.VK_I)) {
+            if (inputs.getHeldKeys().contains(KeyEvent.VK_O)) {
                 abilityManager.use(4); //earth quake
             }
             if (inputs.getHeldKeys().contains(KeyEvent.VK_L)) {

@@ -18,7 +18,7 @@ public class Earthquake extends Ability {
 
     }
     @Override
-    public String getDescription(){ return "I Drücken: (e) Große AOE Attacke (Flächenschaden)";}
+    public String getDescription(){ return "O Drücken: (e) Große AOE Attacke (Flächenschaden)";}
     @Override
     public void unlock(){
         unlocked = true;

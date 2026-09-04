@@ -7,6 +7,8 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
+import static global.GlobalVariables.gameTickTimer;
+
 public class TileManager {
 
     public Tile[] tiles;
@@ -16,6 +18,8 @@ public class TileManager {
     //muss aufpassen, dass tileSize / 2 * currentMap.getWidth größer als die Width der Kamera ist. Gleiches gilt für die Höhe
     private int tileSize = 120;
     private int size = 16;
+
+    private double sTick = 0;
 
     /**
      * Erstellt einen neuen TileManager.
@@ -78,7 +82,15 @@ public class TileManager {
             for(int col = 0; col < tileMap[0].length; col++) {
 
                 int tileNum = tileMap[row][col];
-
+                if(tileNum == 9 && gameTickTimer - sTick > 40){
+                    tileNum = 10;
+                }
+                if(tileNum == 10 && gameTickTimer - sTick > 80){
+                    tileNum = 11;
+                    if(gameTickTimer - sTick > 120){
+                        sTick = gameTickTimer;
+                    }
+                }
                 g.drawImage(
                         tiles[tileNum].image,
                         col * tileSize,

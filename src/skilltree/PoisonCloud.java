@@ -18,7 +18,7 @@ public class PoisonCloud extends Ability {
 
     }
     @Override
-    public String getDescription(){ return "U Drücken: (e) Erschafft eine Wolke, welche Gegner vergiftet";}
+    public String getDescription(){ return "I Drücken: (e) Erschafft eine Wolke, welche Gegner vergiftet";}
     @Override
     public void unlock(){
         unlocked = true;

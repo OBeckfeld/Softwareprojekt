@@ -1,6 +1,7 @@
 package Weapons;
 
 import entities.Entity;
+import entities.FollowingProjectile;
 import entities.PlayerTypeEntity;
 import entities.Projectile;
 import entities.managers.AttackRegistry;

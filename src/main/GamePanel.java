@@ -3,9 +3,7 @@ package main;
 import entities.*;
 import entities.enemies.Enemy;
 import skilltree.PoisonCloud;
-import tools.Hitbox;
-import tools.TextBoxManager;
-import tools.TextBox;
+import tools.*;
 
 import javax.swing.JPanel;
 import java.awt.*;
@@ -17,7 +15,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import skilltree.Ability;
-import tools.TileManager;
 
 public class GamePanel extends JPanel implements MouseListener, MouseMotionListener {
 
@@ -30,6 +27,7 @@ public class GamePanel extends JPanel implements MouseListener, MouseMotionListe
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
+    private TileAnimations tileAnimations;
 
     public GamePanel(Game game, TileManager tileManager, TextBoxManager textBoxManager) {
         this.game = game;
