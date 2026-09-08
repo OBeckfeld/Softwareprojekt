@@ -24,6 +24,7 @@ public class MovementComponent {
     private TileManager tileManager;
 
     private double waterSpeed = 1.1;
+    private int test = 2;
 
     /**
      * Erstellt eine MovementComponent ohne Tastatureingaben.
@@ -107,6 +108,9 @@ public class MovementComponent {
                 newX = tileCol * tileSize - playerWidth;
             } else if (isWater(tileRowTop, tileCol) || isWater(tileRowBottom, tileCol)) {
                 newX = newX -waterSpeed;
+                if(entity.getX()>newX){
+                    newX = newX+waterSpeed;
+                }
             }
             // X-Kollision links prüfen
         } else if (dx < 0) {
@@ -118,6 +122,9 @@ public class MovementComponent {
                 newX = (tileCol + 1) * tileSize;
             } else if (isWater(tileRowTop, tileCol) || isWater(tileRowBottom, tileCol)) {
                 newX = newX +waterSpeed;
+                if(entity.getX()<newX){
+                    newX = newX-waterSpeed;
+                }
             }
         }
 
@@ -133,6 +140,9 @@ public class MovementComponent {
                 newY = tileRow * tileSize - playerHeight;
             } else if (isWater(tileRow, tileColLeft) || isWater(tileRow, tileColRight)) {
                 newY = newY -waterSpeed;
+                if(entity.getY()>newY){
+                    newY = newY+waterSpeed;
+                }
             }
             // Y-Kollision oben prüfen
         } else if (dy < 0) {
@@ -144,6 +154,9 @@ public class MovementComponent {
                 newY = (tileRow + 1) * tileSize;
             } else if (isWater(tileRow, tileColLeft) || isWater(tileRow, tileColRight)) {
                 newY = newY +waterSpeed;
+                if(entity.getY()<newY){
+                    newY = newY-waterSpeed;
+                }
             }
         }
 

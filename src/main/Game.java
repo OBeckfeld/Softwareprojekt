@@ -59,7 +59,7 @@ public class Game implements Runnable {
         // AttackManager und Spieler erstellen
         attackManager = new AttackManager(collisions, entities, tileManager);
         player = new Player(tileManager.getTileSize() * 2 + 5, tileManager.getTileSize() * 2 + 5,
-                80, 80, entities, keyboardInputs, attackManager, tileManager, gamePanel);
+                40, 80, entities, keyboardInputs, attackManager, tileManager, gamePanel);
         gamePanel.assignPlayer(player);
 
         abilityManager = player.getAbilityManger();
