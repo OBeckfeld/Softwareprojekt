@@ -12,7 +12,7 @@ public class Gun extends  Weapon{
         super(owner,attackRegistry, tileManager);
         attackCooldown = 750;//inMilli Sekunden
         attackDuration = 5;//in ticks
-        damage = 15;
+        damage = 16;
     }
     @Override
     public boolean use(){
