@@ -154,6 +154,23 @@ public abstract class PlayerTypeEntity extends Entity {
         this.gamePanel = gamePanel;
     }
 
+    public PlayerTypeEntity(int x, int y, int width, int height, int attackDuration,
+                            int hitCooldown, EntityRegistry registry, AttackRegistry attackRegistry,
+                            TileManager tileManager, GamePanel gamePanel,
+                            int hitBoxWidth, int hitBoxHeight, int viewRange) {
+        super(x, y, width, height, registry, tileManager, hitBoxWidth, hitBoxHeight);
+        initialized = true;
+        this.viewRange = viewRange;
+        mass = 2;
+        damageModifier = 1;
+        weapon = new StarterSword(this, attackRegistry, tileManager);
+        healthBar = new HealthBar(this);
+        attacking = 0;
+
+        this.gamePanel = gamePanel;
+    }
+
+
     public GamePanel getPanel(){
         return gamePanel;
     }

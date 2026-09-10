@@ -35,11 +35,11 @@ public class RangedEnemy extends Enemy {
      */
 
     public RangedEnemy(int x, int y, int width, int height,
-                       EntityRegistry registry, AttackRegistry attackRegistry, TileManager tileManager, GamePanel gamePanel) {
-        super(x, y, width, height, 60, registry, attackRegistry, tileManager, gamePanel);
+                       EntityRegistry registry, AttackRegistry attackRegistry, TileManager tileManager, GamePanel gamePanel, int viewRange) {
+        super(x, y, width, height, 60, registry, attackRegistry, tileManager, gamePanel, viewRange);
         currentHealth = 30;
         setSpeed(3);
-        viewRange = 400;
+        this.viewRange = viewRange;
         damage = 10;
 
         sheet = new SpriteSheet("src/data/sprites/gegnerranged.png", 161, 161);
@@ -73,7 +73,7 @@ public class RangedEnemy extends Enemy {
     }
 
     public RangedEnemy(int x, int y, int width, int height, int health, int damage, int defense, int viewrange, int hitCooldown, EntityRegistry registry, AttackRegistry attackRegistry, TileManager tileManager, GamePanel gamePanel) {
-        super(x, y, width, height, 60, registry, attackRegistry, tileManager, gamePanel);
+        super(x, y, width, height, 60, registry, attackRegistry, tileManager, gamePanel, viewrange);
         this.maxHealth = health;
         this.currentHealth = health;
         this.damage = damage;

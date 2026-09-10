@@ -173,48 +173,48 @@ public class MapLoader {
                 new Waypoint(x, y, registry, attackRegistry, tileManager);
                 break;
             case 10:
-                new Enemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20, 2000, registry, attackRegistry, tileManager, gamePanel);
+                new Enemy(x, y , 60, 60, 20, 5, 0, 120, 60, 20, 2000, registry, attackRegistry, tileManager, gamePanel, 500);
                 break;
             case 11:
-                new Enemy(x, y , 61, 61, 60, 10, 0, 120, 60, 20, 2000, registry, attackRegistry, tileManager, gamePanel);
+                new Enemy(x, y , 61, 61, 60, 10, 0, 120, 60, 20, 2000, registry, attackRegistry, tileManager, gamePanel, 500);
                 break;
             case 12:
-                new Enemy(x, y , 62, 62, 100, 20, 0, 120, 60, 20, 2000, registry, attackRegistry, tileManager, gamePanel);
+                new Enemy(x, y , 62, 62, 100, 20, 0, 120, 60, 20, 2000, registry, attackRegistry, tileManager, gamePanel, 500);
                 break;
             case 13:
-                new Enemy(x, y , 63, 63, 100, 20, 15, 120, 60, 20, 2000, registry, attackRegistry, tileManager, gamePanel);
+                new Enemy(x, y , 63, 63, 100, 20, 15, 120, 60, 20, 2000, registry, attackRegistry, tileManager, gamePanel, 500);
                 break;
             case 14:
-                new Enemy(x, y , 80, 64, 100, 5, 80, 120, 60, 20, 3000, registry, attackRegistry, tileManager, gamePanel);
+                new Enemy(x, y , 80, 64, 100, 5, 80, 120, 60, 20, 3000, registry, attackRegistry, tileManager, gamePanel, 500);
                 break;
             case 15:
-                new Enemy(x, y , 50, 50, 75, 10, 10, 100, 70, 15, 3000, registry, attackRegistry, tileManager, gamePanel);
+                new Enemy(x, y , 50, 50, 75, 10, 10, 100, 70, 15, 3000, registry, attackRegistry, tileManager, gamePanel, 500);
                 break;
             case 16:
-                new Enemy(x, y , 65, 65, 110, 45, 20, 150, 80, 40, 3500, registry, attackRegistry, tileManager, gamePanel);
+                new Enemy(x, y , 65, 65, 110, 45, 20, 150, 80, 40, 3500, registry, attackRegistry, tileManager, gamePanel, 500);
                 break;
             case 20:
-                RangedEnemy rangedEnemyLvL1 = new RangedEnemy(x, y , 60, 60, 10, 2, 0, 300, 1000, registry, attackRegistry, tileManager, gamePanel);
+                RangedEnemy rangedEnemyLvL1 = new RangedEnemy(x, y , 60, 60, 10, 2, 0, 350, 1000, registry, attackRegistry, tileManager, gamePanel);
                 rangedEnemyLvL1.setWeapon(new Gun(rangedEnemyLvL1, attackRegistry, tileManager));
                 break;
             case 21:
-                RangedEnemy rangedEnemyLvL2 = new RangedEnemy(x, y , 60, 60, 60, 10, 0, 300, 2000, registry, attackRegistry, tileManager, gamePanel);
+                RangedEnemy rangedEnemyLvL2 = new RangedEnemy(x, y , 60, 60, 60, 10, 0, 400, 2000, registry, attackRegistry, tileManager, gamePanel);
                 rangedEnemyLvL2.setWeapon(new Gun(rangedEnemyLvL2, attackRegistry, tileManager));
                 break;
             case 22:
-                RangedEnemy rangedEnemyLvL3 = new RangedEnemy(x, y , 60, 60, 100, 20, 0, 300, 2000, registry, attackRegistry, tileManager, gamePanel);
+                RangedEnemy rangedEnemyLvL3 = new RangedEnemy(x, y , 60, 60, 100, 20, 0, 400, 2000, registry, attackRegistry, tileManager, gamePanel);
                 rangedEnemyLvL3.setWeapon(new Gun(rangedEnemyLvL3, attackRegistry, tileManager));
                 break;
             case 23:
-                RangedEnemy rangedEnemyLvL4 = new RangedEnemy(x, y , 60, 60, 100, 20, 15, 300, 2000, registry, attackRegistry, tileManager, gamePanel);
+                RangedEnemy rangedEnemyLvL4 = new RangedEnemy(x, y , 60, 60, 100, 20, 15, 350, 2000, registry, attackRegistry, tileManager, gamePanel);
                 rangedEnemyLvL4.setWeapon(new Gun(rangedEnemyLvL4, attackRegistry, tileManager));
                 break;
             case 24:
-                RangedEnemy rangedEnemyLvL5 = new RangedEnemy(x, y , 60, 60, 100, 5, 80, 300, 3000, registry, attackRegistry, tileManager, gamePanel);
+                RangedEnemy rangedEnemyLvL5 = new RangedEnemy(x, y , 60, 60, 100, 5, 80, 350, 3000, registry, attackRegistry, tileManager, gamePanel);
                 rangedEnemyLvL5.setWeapon(new Gun(rangedEnemyLvL5, attackRegistry, tileManager));
                 break;
             case 25:
-                RangedEnemy rangedEnemyLvL6 = new RangedEnemy(x, y , 55, 60, 150, 25, 15, 600, 3000, registry, attackRegistry, tileManager, gamePanel);
+                RangedEnemy rangedEnemyLvL6 = new RangedEnemy(x, y , 55, 60, 150, 25, 15, 450, 3000, registry, attackRegistry, tileManager, gamePanel);
                 rangedEnemyLvL6.setWeapon(new Gun(rangedEnemyLvL6, attackRegistry, tileManager));
                 break;
             case 30:
@@ -224,10 +224,10 @@ public class MapLoader {
                 new ExplodeEnemy(x, y , 30, 30, 30, 80, 50, 12, 5, 4, 600, registry, attackRegistry, tileManager, gamePanel);
                 break;
             case 32:
-                new ExplodeEnemy(x, y , 80, 80, 50, 160, 95, 20, 15, 2, 1000500, registry, attackRegistry, tileManager, gamePanel);
+                new ExplodeEnemy(x, y , 80, 80, 50, 160, 95, 20, 15, 2, 750, registry, attackRegistry, tileManager, gamePanel);
                 break;
             case 40:
-                Boss firstBoss = new Boss(x, y , 100, 100, 500, 15, 75, 1800, 5000, registry, attackRegistry, tileManager, gamePanel);
+                Boss firstBoss = new Boss(x, y , 100, 100, 500, 15, 75, 1250, 5000, registry, attackRegistry, tileManager, gamePanel);
                 firstBoss.setWeapon1(new ShotGun(firstBoss, attackRegistry, tileManager));
                 firstBoss.setWeapon2(new IronSword(firstBoss, attackRegistry, tileManager));
                 break;

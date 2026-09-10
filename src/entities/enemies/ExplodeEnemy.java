@@ -40,7 +40,7 @@ public class ExplodeEnemy extends Enemy {
      */
     public ExplodeEnemy(int x, int y, int width, int height,
                         EntityRegistry registry, AttackRegistry attackRegistry, TileManager tileManager, GamePanel gamePanel) {
-        super(x, y, width, height,0, registry, attackRegistry, tileManager,gamePanel);
+        super(x, y, width, height,0, registry, attackRegistry, tileManager,gamePanel, 300);
         currentHealth = 1;
         setSpeed(3);
         viewRange = 300;
@@ -74,10 +74,10 @@ public class ExplodeEnemy extends Enemy {
 
     public ExplodeEnemy(int x, int y, int width, int height, int delay, int radius, int dmg, int health, int defence, double speed, int viewRange,
                         EntityRegistry registry, AttackRegistry attackRegistry, TileManager tileManager, GamePanel gamePanel) {
-        super(x, y, width, height,0, registry, attackRegistry, tileManager,gamePanel);
+        super(x, y, width, height,0, registry, attackRegistry, tileManager,gamePanel, viewRange);
         currentHealth = 1;
         setSpeed(3);
-        viewRange = 300;
+        this.viewRange = viewRange;
         pointsOnDeath = 3;
         EXPLODE_DELAY = delay;
         BLAST_RADIUS = radius;
@@ -190,7 +190,7 @@ public class ExplodeEnemy extends Enemy {
         );
 
         // Kollisionsdistanz: Summe der halben Breiten beider Entities
-        double minDist = (getWidth() / 2.0) + (player.getWidth() / 2.0) + 3;
+        double minDist = (getWidth() / 2.0) + (player.getWidth() / 2.0) + 5;
 
         if (toPlayer.getLength() <= minDist) {
             // Spieler berührt → Explosion auslösen

@@ -88,11 +88,11 @@ public class Enemy extends PlayerTypeEntity {
      */
     public Enemy(int x, int y, int width, int height, int hitCooldown,
                  EntityRegistry registry, AttackRegistry attackRegistry, TileManager tileManager,
-                 GamePanel gamePanel) {
+                 GamePanel gamePanel, int viewRange) {
         super(x, y, width, height, 100, hitCooldown, registry, attackRegistry, tileManager, gamePanel);
         defaultSpeed = 2;
         speed = defaultSpeed;
-        viewRange = 500;
+        this.viewRange = viewRange;
         mass = 1;
         currentHealth = 100;
         player = null;
@@ -129,7 +129,7 @@ public class Enemy extends PlayerTypeEntity {
     public Enemy(int x, int y, int width, int height, int health, int damage, int defense,
                  int verticalRange, int horizontalRange, int attackDuration, int hitCooldown,
                  EntityRegistry registry, AttackRegistry attackRegistry, TileManager tileManager,
-                 GamePanel gamePanel) {
+                 GamePanel gamePanel, int viewRange) {
         super(x, y, width, height, attackDuration, hitCooldown, registry, attackRegistry, tileManager, gamePanel);
         this.hitCooldown = hitCooldown;
         this.maxHealth = health;
@@ -139,6 +139,7 @@ public class Enemy extends PlayerTypeEntity {
         this.defense = defense;
         this.verticalRange = verticalRange;
         this.horizontalRange = horizontalRange;
+        this.viewRange = viewRange;
 
         initAnimations();
         pointsOnDeath = 1;

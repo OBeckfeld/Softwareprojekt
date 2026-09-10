@@ -46,8 +46,8 @@ public class Boss extends Enemy {
      */
 
     public Boss(int x, int y, int width, int height,
-                EntityRegistry registry, AttackRegistry attackRegistry, TileManager tileManager, GamePanel gamePanel) {
-        super(x, y, width, height, 60, registry, attackRegistry, tileManager, gamePanel);
+                EntityRegistry registry, AttackRegistry attackRegistry, TileManager tileManager, GamePanel gamePanel, int viewRange) {
+        super(x, y, width, height, 60, registry, attackRegistry, tileManager, gamePanel, viewRange);
         currentHealth = 30;
         setSpeed(3);
         viewRange = 400;
@@ -84,8 +84,8 @@ public class Boss extends Enemy {
         currentAnimation = animations[0];
     }
 
-    public Boss(int x, int y, int width, int height, int health, int damage, int defense, int viewrange, int hitCooldown, EntityRegistry registry, AttackRegistry attackRegistry, TileManager tileManager, GamePanel gamePanel) {
-        super(x, y, width, height, hitCooldown, registry, attackRegistry, tileManager, gamePanel);
+    public Boss(int x, int y, int width, int height, int health, int damage, int defense, int viewRange, int hitCooldown, EntityRegistry registry, AttackRegistry attackRegistry, TileManager tileManager, GamePanel gamePanel) {
+        super(x, y, width, height, hitCooldown, registry, attackRegistry, tileManager, gamePanel, viewRange);
         this.maxHealth = health;
         this.currentHealth = health;
         this.damage = damage;
