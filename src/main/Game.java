@@ -134,7 +134,7 @@ public class Game implements Runnable {
         gamePanel.clearAbilities();
 
         player = new Player(tileManager.getTileSize() * 2 + 5, tileManager.getTileSize() * 2 + 5,
-                80, 80, entities, keyboardInputs, attackManager, tileManager, gamePanel);
+                40, 80, entities, keyboardInputs, attackManager, tileManager, gamePanel);
         gamePanel.assignPlayer(player);
 
         // Fortschritt laden und Kamera aktualisieren
@@ -160,7 +160,7 @@ public class Game implements Runnable {
 
         entities.unregister(this.player);
         player = new Player(tileManager.getTileSize() * 2 + 5, tileManager.getTileSize() * 2 + 5,
-                80, 80, entities, keyboardInputs, attackManager, tileManager, gamePanel);
+                40, 80, entities, keyboardInputs, attackManager, tileManager, gamePanel);
         gamePanel.assignPlayer(player);
 
         // Map von vorne laden
